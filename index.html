@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body {
+            display: flex; justify-content: center; padding: 50px;
+        }
+        .card {border: 1px solid #ccc; padding: 20ox; border-radius: 8px; box-shadow: 2 px 2px 10px #ccc;}
+        
+        input {display: block; margin-bottom: 10px; width: 100%; padding: 8px;}
+        button {width: 100%; padding: 10px; background: #2ecc71; color: white; border: none; cursor: pointer;}
+    </style>
+</head>
+<body>
+    <div>
+        <h2>kalkulator tip</h2>
+        <input type="number" id="tagihan" placeholder="total tagihan (Rp)">
+        <input type="number" id="tip" placeholder="persentase tip (%)">
+        <input type="number" id="jumlahOrang" placeholder="jumlah orang">
+        <button onclick="hitung()">hitung total</button>
+        <h3 id="hasil"></h3>
+    </div>
+
+    <script>
+        function hitung() {
+            // mengambil nilai dari input 
+            const tagihan = parseFloat(document.getElementById('tagihan').value);
+            const persenTip = parseFloat(document.getElementById('tip').value);
+            const jumlahOrang = parseFloat(document.getElementById('jumlahOrang').value);
+
+            // logika matematika 
+            const jumlahTip = tagihan * (persenTip / 100);
+            const totalSemua = (tagihan + jumlahTip) / jumlahOrang;
+
+            // menampilakan hasil perhitungan untuk membayar
+            if (!isNaN(totalSemua)) {
+                document.getElementById('hasil').innerText = "total bayar perorang: Rp" + totalSemua.toLocaleString();
+            } else {
+                document.getElementById('hasil').innerText = "mohon isi angka yang benar!";
+            }
+
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; padding-top: 50px; background-color: #f4f7f6; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 350px; }
+        h2 { text-align: center; color: #333; }
+        .input-group { display: flex; gap: 10px; margin-bottom: 20px; }
+        input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 6px; outline: none; }
+        button { padding: 10px 15px; background: #2ecc71; color: white; border: none; border-radius: 6px; cursor: pointer; }
+        ul { list-style: none; padding: 0; }
+        li { background: #f9f9f9; padding: 12px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; border-radius: 4px; margin-bottom: 5px; }
+        .btn-hapus { color: #e74c3c; cursor: pointer; font-weight: bold; padding: 5px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Daftar Tugas</h2>
+        <div class="input-group">
+            <input type="text" id="inputTugas" placeholder="apa rencana hari ini">
+            <button onclick="tambahItem()">tambah</button>
+        </div>
+        <ul id="listKontainer"></ul>
+    </div>
+
+    <script>
+        const input = document.getElementById('inputTugas');
+        const list = document.getElementById('listKontainer');
+
+        function tambahItem(){
+            const teks = input.value;
+
+            if (teks.trim() === "") return;
+
+            const li = document.createElement('li');
+            li.innerHTML = `
+            <span>${teks}<span> 
+                <span class="btn-hapus" onclick= "hapusitem(this)">X</span>`;
+
+                list.appendChild(li);
+                input.value = ""
+        }
+
+        function hapusitem(elemen) {
+            elemen.parentElement.remove();
+        }
+
+        input.addEventListener('keypress', function(event) {
+            if (event.key === 'enter') {
+                tambahItem();
+            }
+        });
+
+    </script>
+</body>
+</html>
