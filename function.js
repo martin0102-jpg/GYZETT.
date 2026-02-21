@@ -28,5 +28,3 @@ console.log(hitungTotal("jawir", 200000, false));
 
 console.log(bolehNonton("martin", 20));
 console.log(bolehNonton("fithra", 15));
-
-

@@ -1,3 +1,5 @@
+// 
+
 const dataTransaksi = {
 namaPelanggan : "kautsar",
 totalBelanja : 1200000,
