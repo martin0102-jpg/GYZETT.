@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kasir</title>
+</head>
+<body>
+    <h2>Kasir toko BERKAH JAYA ABADI</h2>
+
+    <label>Nama Pelanggan:</label><br>
+    <input type="text" id="namaPelanggan" placeholder="Nama Anda"><br>
+
+    <label>Total Belanja :</label><br>
+    <input type="text" id="totalBelanja"><br>
+
+    <label>Status Member :</label><br>
+    <input type="checkbox" id="statusMember"> <small>Centang jika Member</small><br><br>
+
+    <button id="hitungButton">Hitung total akhir</button>
+
+    <hr>
+    <div id="struk" style="font-family: monospace; background-color: #f9f9f9;" padding: 10px; display: none;>
+        <p id="resNama"></p>
+        <p id="resDiskon"></p>
+        <p id="resTotal" style="font-weight: bold;"></p>
+
+    </div>
+
+    <script src="kasir.js"></script>
+</body>
+</html>
