@@ -4,29 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>kasir</title>
+    <link rel="stylesheet" href="kasir.css">
 </head>
 <body>
+    <div class="container">
     <h2>Kasir toko BERKAH JAYA ABADI</h2>
 
-    <label>Nama Pelanggan:</label><br>
-    <input type="text" id="namaPelanggan" placeholder="Nama Anda"><br>
-
-    <label>Total Belanja :</label><br>
-    <input type="text" id="totalBelanja"><br>
-
-    <label>Status Member :</label><br>
-    <input type="checkbox" id="statusMember"> <small>Centang jika Member</small><br><br>
-
-    <button id="hitungButton">Hitung total akhir</button>
-
-    <hr>
-    <div id="struk" style="font-family: monospace; background-color: #f9f9f9;" padding: 10px; display: none;>
-        <p id="resNama"></p>
-        <p id="resDiskon"></p>
-        <p id="resTotal" style="font-weight: bold;"></p>
-
+    <div class="input-group">
+        <input type="text" id="namaBarang" placeholder="Masukan nama barang">
+        <input type="number" id="hargaBarang" placeholder="harga satuan">
+        <button id="tambahBarang">Tambah Ke Keranjang</button>
     </div>
 
+    <hr> 
+    <h3>Daftar Keranjang :</h3>
+    <ul id="daftarBelanja">
+    </ul>
+
+    <p><strong>Total Sementara :<span id="totalTeks">Rp 0</span></strong></p>
+     <hr>
+
+     <label>
+        <input type="checkbox" id="statusMember">Saya adalah memeber
+     </label>
+
+     <button id="hitungFinal">Cek Diskon & Bayar</button>
+    
+    <div id="struk" style="font-family: monospace; background-color: #f9f9f9; padding: 10px; display: none; border: 1px dashed #000; margin-top: 15px;">
+    <h3>--- STRUK PEMBAYARAN ---</h3>
+    <p id="resNama"></p>
+    <p id="resDiskon"></p>
+    <p id="resTotal" style="font-weight: bold;"></p>
+    <p>Terima kasih sudah belanja di Berkah Jaya Abadi!</p>
+</div>
+</div>
     <script src="kasir.js"></script>
 </body>
 </html>
