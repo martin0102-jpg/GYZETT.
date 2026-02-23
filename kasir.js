@@ -7,7 +7,7 @@ const totalTeks = document.getElementById('totalTeks');
 const struk = document.getElementById('struk');
 
 btnTambah.addEventListener('click', function() {
-    // Gunakan .value (v kecil)
+    // Gunakan .value 
     const nama = document.getElementById('namaBarang').value;
     const harga = parseInt(document.getElementById('hargaBarang').value);
 
@@ -16,18 +16,15 @@ btnTambah.addEventListener('click', function() {
         return;
     }
 
-    keranjangHarga.push(harga);
+    const itemBarang = {
+        namaBarang : nama,
+        hargaBarang : harga
+    };
+    keranjangHarga.push(itemBarang);
 
-    const itemBaru = document.createElement('li');
-    // Gunakan toLocaleString (L besar, S besar)
-    itemBaru.innerText = `${nama} - Rp ${harga.toLocaleString('id-ID')}`;
-    listBelanja.appendChild(itemBaru);
 
     // Hitung total sementara
-    let totalSekarang = 0;
-    for (let i = 0; i < keranjangHarga.length; i++) {
-        totalSekarang += keranjangHarga[i];
-    }
+    renderUlangDaftar();
     totalTeks.innerText = ` Rp ${totalSekarang.toLocaleString('id-ID')}`;
 
     document.getElementById('namaBarang').value = "";
@@ -37,7 +34,7 @@ btnTambah.addEventListener('click', function() {
 btnHitungFinal.addEventListener('click', function() {
     let totalBelanja = 0;
     for (let i = 0; i < keranjangHarga.length; i++) {
-        totalBelanja += keranjangHarga[i];
+        totalBelanja += keranjangHarga[i].hargaBarang;
     }
 
     if (totalBelanja === 0) {
@@ -66,3 +63,28 @@ btnHitungFinal.addEventListener('click', function() {
     // Munculkan struknya!
     struk.style.display = "block";
 });
+
+function hapusBarang(index) {
+    // hapus data dari array berdasarkan urutannya (index)
+    keranjangHarga.splice(index, 1);
+    
+    // gambar ulang daftar di layar (supaya urutan tombol hapus tetap benar)
+    renderUlangDaftar();
+}
+
+function renderUlangDaftar() {
+     listBelanja.innerHTML = ""  // kosongkan layar dulu
+     let totalSekarang = 0;
+
+     keranjangHarga.forEach((item, i) => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+           ${item.namaBarang} - Rp ${item.hargaBarang.toLocaleString()}
+           <button onclick = "hapusBarang(${i})">❌</button>
+        `;
+
+        listBelanja.appendChild(li);
+        totalSekarang += item.hargaBarang;
+     });
+     totalTeks.innerText = `Rp ${totalSekarang.toLocaleString()}`;
+}
